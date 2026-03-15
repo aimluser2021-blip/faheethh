@@ -1,0 +1,17 @@
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+:root{--bg:#f2f8ff;--card:#fff;--primary:#1f5cff;--accent:#2166ec;--text:#1f2640;--muted:#53627f;--border:#dfe7ff}
+body{background:linear-gradient(180deg,#edf3ff 0%,#f5f9ff 45%,#fcfdff 100%);min-height:100vh;color:var(--text);padding:18px;display:flex;justify-content:center}
+.app{width:min(100%,1100px)}.hero{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:10px 12px 6px;border-radius:14px;background:#fff;border:1px solid #dbe4ff}
+.brand{font-size:1.8rem;font-weight:800;color:#0b2f7f} .sub{color:#4f5c81;margin-top:4px;max-width:450px}
+.badge{background:#1f5cff;color:#fff;border-radius:999px;font-weight:700;padding:6px 12px;font-size:.8rem}.hidden{display:none!important}
+.card{background:#fff;border:1px solid #dbe4ff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 4px 12px rgba(63,83,125,.06)}
+input,select,button{font:inherit;outline:none}.card h2,h3{margin-bottom:8px;color:#0f2f67}
+label{font-size:.86rem;color:#3f4e73;margin:9px 0 3px;display:block}
+input,select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid #d6dff4;background:#fafbff;margin-bottom:8px}
+.btn{margin-top:10px;padding:10px 12px;border:none;border-radius:8px;background:#1f5cff;color:#fff;font-weight:700;cursor:pointer;transition:.14s}
+.btn:hover{filter:brightness(1.04)}.secondary{background:#3f5a9f}
+.small{font-size:.8rem;color:#5d6b8d;margin-top:8px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.tab{border:1px solid #c6d1f7;background:#f6f8ff;color:#1e346f;padding:8px 10px;border-radius:8px;cursor:pointer}.tab.active{background:#1f5cff;color:#fff;border-color:#1f5cff}
+.panel{display:none}.panel.active{display:block}.panelGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.driverList,.historyList,.smallList{display:flex;flex-direction:column;gap:8px}.driverCard{border:1px dashed #c5d2f6;padding:8px;border-radius:8px;background:#f8fbff}
+.optionRow{margin-top:8px}.adminGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}.mini{margin-top:12px;background:#eef3ff}.smallList{max-height:210px;overflow:auto;padding-right:4px}
+@media(max-width:900px){.panelGrid{grid-template-columns:1fr}.adminGrid{grid-template-columns:1fr}}

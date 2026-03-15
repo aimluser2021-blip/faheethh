@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CityDriver Booking</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-o9N1j7kDFsH17Jl++X7B1S9hQnfa24C6U4ZS3M2ZT6w=" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <div class="brand">CityDriver</div>
+        <p class="sub">Book Drivers Instantly for Car and Van Trips. Fast, local, modern.</p>
+      </div>
+      <div id="topBadge" class="badge hidden">Welcome to CityDriver</div>
+    </header>
+
+    <div id="loginView" class="card">
+      <h2>Login / Register</h2>
+      <p>Choose role and login with mobile for OTP.</p>
+      <label>Role</label>
+      <select id="roleSelect">
+        <option value="customer">Customer (Uber-style)</option>
+        <option value="driver">Driver (Uber Driver)</option>
+        <option value="admin">Admin</option>
+      </select>
+      <label>Mobile number</label>
+      <input id="phoneInput" type="tel" placeholder="10-digit number" maxlength="10" />
+      <button id="sendOtpBtn" class="btn">Send OTP</button>
+      <div id="otpArea" class="hidden">
+        <label>OTP</label>
+        <input id="otpInput" type="text" placeholder="123456" maxlength="6" />
+        <button id="verifyOtpBtn" class="btn secondary">Verify OTP</button>
+      </div>
+      <p class="small">Use any 6-digit OTP for demo. SMS invoice is simulated in booking flow.</p>
+    </div>
+
+    <div id="appView" class="hidden">
+      <div class="tabs">
+        <button class="tab active" data-view="home">Home</button>
+        <button class="tab" data-view="profile">Profile</button>
+        <button class="tab" data-view="history">Booking History</button>
+        <button class="tab" data-view="drivers">Live Drivers</button>
+        <button class="tab" data-view="driverPanel">Driver Panel</button>
+        <button class="tab" data-view="admin">Admin</button>
+      </div>
+
+      <div id="home" class="panel active">
+        <div class="panelGrid">
+          <div class="card">
+            <h3>Book a Trip</h3>
+            <label>Pickup location</label>
+            <input id="pickup" placeholder="Type pickup address" />
+            <label>Pickup coordinates (lat,lng)</label>
+            <input id="pickupCoords" placeholder="12.9716,77.5946" />
+            <label>Drop location</label>
+            <input id="drop" placeholder="Type drop address" />
+            <label>Drop coordinates (lat,lng)</label>
+            <input id="dropCoords" placeholder="12.9081,77.6476" />
+            <div class="optionRow" style="gap:8px;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;">
+              <span>Map select mode:</span>
+              <select id="mapMode" style="width:180px;padding:7px;border-radius:6px;border:1px solid #d6dff4;">
+                <option value="pickup">Pickup</option>
+                <option value="drop">Drop</option>
+              </select>
+              <span class="small">Click map to set coordinates.</span>
+            </div>
+            <label>Map</label>
+            <div id="map" style="height:260px;border:1px solid #cfd8ef;border-radius:8px;margin-bottom:10px;"></div>
+            <label>Date and time</label>
+            <input id="rideDate" type="datetime-local" />
+            <label>Vehicle type</label>
+            <select id="vehicleType">
+              <option value="car">Car</option>
+              <option value="van">Van</option>
+            </select>
+            <button id="findDriversBtn" class="btn">Find Available Drivers</button>
+          </div>
+
+          <div class="card">
+            <h3>Available Drivers Nearby</h3>
+            <div id="driverList" class="driverList">No drivers loaded yet.</div>
+          </div>
+        </div>
+
+        <div id="bookingSection" class="card hidden">
+          <h3>Driver Details</h3>
+          <div id="selectedDriver"></div>
+          <div class="optionRow">
+            <label>Payment option:</label>
+            <select id="paymentMethod"><option value="cash">Cash</option><option value="upi">UPI</option></select>
+          </div>
+          <button id="bookDriverBtn" class="btn">Book Driver</button>
+        </div>
+
+        <div id="confirmSection" class="card hidden">
+          <h3>Booking Confirmation</h3>
+          <div id="confirmMessage"></div>
+          <button id="okConfirmBtn" class="btn secondary">OK</button>
+        </div>
+      </div>
+
+      <div id="profile" class="panel">
+        <div class="card">
+          <h3>Profile</h3>
+          <label>Name</label>
+          <input id="nameInput" placeholder="Your name" />
+          <label>Saved address</label>
+          <input id="savedAddress" placeholder="Home address" />
+          <button id="saveProfileBtn" class="btn">Save Profile</button>
+          <div id="profileStatus" class="small"></div>
+        </div>
+      </div>
+
+      <div id="history" class="panel">
+        <div class="card">
+          <h3>Booking History</h3>
+          <div id="historyList" class="historyList">No bookings yet.</div>
+        </div>
+      </div>
+
+      <div id="drivers" class="panel">
+        <div class="card">
+          <h3>Real-time Driver Availability</h3>
+          <div id="liveDrivers" class="driverList"></div>
+        </div>
+      </div>
+
+      <div id="driverPanel" class="panel">
+        <div class="card">
+          <h3>Driver Dashboard (Uber Driver)</h3>
+          <label>Driver name</label><input id="driverName" placeholder="Driver full name" />
+          <label>Vehicle type</label><select id="driverVehicleType"><option value="car">Car</option><option value="van">Van</option></select>
+          <label>Vehicle number</label><input id="driverVehicleNumber" placeholder="KA01AB1234" />
+          <label>Driver phone</label><input id="driverPhone" placeholder="10 digit" />
+          <button id="driverRegisterBtn" class="btn">Register as Driver</button>
+        </div>
+        <div class="card">
+          <h3>Booking Requests</h3>
+          <div id="driverRequests" class="historyList">No active requests.</div>
+          <div id="driverEarnings" class="small">Today earnings: Rs 0</div>
+        </div>
+      </div>
+
+      <div id="admin" class="panel">
+        <div class="card">
+          <h3>Admin Dashboard</h3>
+          <div class="adminRow">
+            <button id="addDemoDriver" class="btn small">Add Demo Driver</button>
+            <button id="purgeData" class="btn secondary small">Reset Data</button>
+          </div>
+          <div class="adminGrid">
+            <div>
+              <h4>Drivers</h4>
+              <div id="adminDrivers" class="smallList"></div>
+            </div>
+            <div>
+              <h4>Users</h4>
+              <div id="adminUsers" class="smallList"></div>
+            </div>
+            <div>
+              <h4>Bookings</h4>
+              <div id="adminBookings" class="smallList"></div>
+            </div>
+          </div>
+          <div class="card mini">
+            <strong>Earnings (today):</strong> Rs <span id="earnings">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-p4Vox4xgkbtrr0Y5O8byb7nVCdrh5g78x20v+6HhDlA=" crossorigin=""></script>
+    <script src="app.js"></script>
+</body>
+</html>
